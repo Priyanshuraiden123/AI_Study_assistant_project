@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Summarizer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+</head>
+<body>
+
+<div class="chat-container">
+
+    <h1>AI Notes Summarizer 📝</h1>
+
+    <form method="POST">
+
+        <textarea
+            name="notes"
+            placeholder="Paste your notes here..."
+            required></textarea>
+
+        <button type="submit">Generate Summary</button>
+
+    </form>
+
+    {% if summary %}
+
+    <div class="response-box">
+
+        <h3>Summary:</h3>
+
+        <p>{{ summary }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
